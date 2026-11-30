@@ -390,7 +390,7 @@ const createGitHubRepository = TE.tryCatchK<Error, [CreateGitHubRepositoryParams
           return acc;
         }, []);
 
-        const { data: newTree } = await octokit.rest.git.createTree({
+        await octokit.rest.git.createTree({
           ...defaults,
           base_tree: tree.sha,
           tree: updatedTreeItems,
@@ -513,7 +513,7 @@ const createGitHubRepository = TE.tryCatchK<Error, [CreateGitHubRepositoryParams
             return acc;
           }, []);
 
-          const { data: newTree } = await octokit.rest.git.createTree({
+          await octokit.rest.git.createTree({
             ...defaults,
             base_tree: tree.sha,
             tree: updatedTreeItems,
