@@ -13,7 +13,7 @@ This was suggested in a PR here: https://github.com/wadackel/files-sync-action/p
 
 <!-- gha-description-start -->
 
-A customizable action that synchronizes files across multiple repositories.
+Syncs files across repos. Fork of "Files Sync" with commit signature support & file/folder deletion.
 <!-- gha-description-end -->
 
 [![Build][badge-build]][build]
@@ -183,9 +183,7 @@ The email to use for the signature
 **Required:** `false`  
 **Default:** ``
 
-The private key created for the user with the username and email provided: `-----BEGIN PGP PRIVATE KEY BLOCK-----
-...
------END PGP PRIVATE KEY BLOCK-----`
+The private key created for the user with the username and email provided
 
 ### `gpg_passphrase`
 
@@ -193,7 +191,6 @@ The private key created for the user with the username and email provided: `----
 **Default:** ``
 
 The passphrase to read the key
-
 <!-- gha-inputs-end -->
 
 ## Outputs
