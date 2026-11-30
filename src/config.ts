@@ -3,7 +3,7 @@ import * as path from 'node:path';
 import * as TE from 'fp-ts/TaskEither';
 import * as YAML from 'yaml';
 import { ZodError, z } from 'zod';
-import { generateErrorMessage } from 'zod-error';
+import { fromZodError } from 'zod-validation-error';
 
 // Schema
 export const commitConfigSchema = z
@@ -118,26 +118,17 @@ export const loadConfig = TE.tryCatchK(
         return await fs.readFile(path.join(parts.dir, parts.name + ext), 'utf8');
       }
     })();
-    const yaml = YAML.parse(raw);
+    const yaml = YAML.parse(raw) as unknown;
     return configSchema.parse(yaml);
   },
   (reason) => {
     if (reason instanceof ZodError) {
       return new Error(
-        generateErrorMessage(reason.issues, {
-          code: {
-            enabled: false,
-          },
-          message: {
-            enabled: true,
-            label: '',
-          },
-          path: {
-            enabled: true,
-            type: 'objectNotation',
-            label: '',
-          },
-        }),
+        fromZodError(reason, {
+          includePath: true,
+          prefixSeparator: '\n',
+          issueSeparator: '\n',
+        }).message,
       );
     } else {
       return new Error(String(reason));

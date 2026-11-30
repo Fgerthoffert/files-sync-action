@@ -7,20 +7,20 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4.1.7
+      - uses: actions/checkout@v5.1.0
 
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3.2.0
         with:
           app-id: ${{ secrets.GH_APP_E2E_ID }}
           private-key: ${{ secrets.GH_APP_E2E_PRIVATE_KEY }}
           owner: wadackel
 
       - name: Sync Files
-        uses: ./
+        uses: $/
         with:
           github_token: ${{ steps.generate_token.outputs.token }}
           config_file: '.github/files-sync-e2e-config.yaml'
